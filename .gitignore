@@ -1,0 +1,8 @@
+﻿# Compilaciones
+bin/
+obj/
+_build/
+_build_w/
+_build_next/
+*.user
+.vs/

@@ -1,0 +1,1 @@
+CreateObject("WScript.Shell").Run """C:\Claude\MiVisualizador\Ejecutar.cmd""", 0, False
