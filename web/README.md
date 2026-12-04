@@ -8,7 +8,18 @@ Sitio de presentación de la app: https://matiblast.github.io/MiVisualizador/
 |---|---|
 | `wwwroot/` | El sitio (HTML, CSS y JS sin compilación). Funciona solo en cualquier hosting estático. |
 | `Program.cs` | Backend en ASP.NET Core (.NET 8): sirve el sitio y la API. |
-| `../.github/workflows/pages.yml` | Publica `wwwroot/` en GitHub Pages en cada cambio. |
+| rama `gh-pages` | Copia de `wwwroot/` que publica GitHub Pages. |
+
+### Actualizar el sitio publicado
+
+Después de hacer commit de los cambios en `web/wwwroot` en `main`:
+
+```powershell
+git subtree split --prefix web/wwwroot -b gh-pages
+git push origin gh-pages
+```
+
+GitHub Pages lo publica en uno o dos minutos.
 
 ### API
 
