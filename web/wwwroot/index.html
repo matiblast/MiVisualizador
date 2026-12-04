@@ -27,7 +27,8 @@
     "applicationCategory": "MultimediaApplication",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://matiblast.github.io/MiVisualizador/",
-    "downloadUrl": "https://github.com/matiblast/MiVisualizador",
+    "downloadUrl": "https://github.com/matiblast/MiVisualizador/releases/latest",
+    "softwareVersion": "1.0.0",
     "inLanguage": "es"
   }
   </script>
@@ -237,29 +238,28 @@
         <header class="section__head">
           <p class="eyebrow">Instalar</p>
           <h2>Listo en tres pasos</h2>
-          <p>MiVisualizador es gratis. Se instala desde su código, con las herramientas gratuitas de Microsoft.</p>
+          <p>MiVisualizador es gratis. Descarga el .zip, descomprímelo y ábrelo: no hace falta instalar nada más que el motor de .NET de Microsoft.</p>
         </header>
 
         <ol class="install">
           <li>
-            <h3>Instala .NET 8</h3>
-            <p>Descarga e instala el <b>SDK de .NET 8</b> para Windows desde la página oficial de Microsoft.</p>
+            <h3>Descarga MiVisualizador</h3>
+            <p>Un .zip de unos 6&nbsp;MB para Windows 10 y 11. Descomprímelo en una carpeta, por ejemplo en <code>Documentos</code>.</p>
+            <a class="btn btn--primary btn--small" data-release href="https://github.com/matiblast/MiVisualizador/releases/download/v1.0.0/MiVisualizador-1.0.0-win-x64.zip">Descargar la versión 1.0.0</a>
+          </li>
+          <li>
+            <h3>Ten .NET 8 en tu PC</h3>
+            <p>La app usa el <b>.NET Desktop Runtime 8</b>, gratis y de Microsoft. Si no lo tienes, MiVisualizador te avisa y abre la página para descargarlo.</p>
             <a class="btn btn--ghost btn--small" href="https://dotnet.microsoft.com/download/dotnet/8.0" rel="noopener">Descargar .NET 8</a>
           </li>
           <li>
-            <h3>Descarga MiVisualizador</h3>
-            <p>Baja el código en un archivo .zip y descomprímelo en una carpeta, por ejemplo en <code>Documentos</code>.</p>
-            <a class="btn btn--primary btn--small" href="https://github.com/matiblast/MiVisualizador/archive/refs/heads/main.zip">Descargar .zip</a>
-            <p class="small">¿Usas git? <code class="copy" data-copy="git clone https://github.com/matiblast/MiVisualizador.git">git clone https://github.com/matiblast/MiVisualizador.git</code></p>
-          </li>
-          <li>
             <h3>Ábrelo</h3>
-            <p>Haz doble clic en <code>Ejecutar.cmd</code>. La primera vez tarda un poco porque prepara la app; después, abre al instante y aparece en la bandeja, junto al reloj.</p>
+            <p>Haz doble clic en <code>Abrir MiVisualizador.vbs</code>. Aparece un icono en la bandeja, junto al reloj: haz clic en él para abrir el panel.</p>
           </li>
         </ol>
 
-        <p class="note"><b>¿Windows lo bloqueó?</b> Si Smart App Control no deja abrir el .exe porque no está firmado, usa siempre <code>Ejecutar.cmd</code>: lanza la app con <code>dotnet</code>, que sí está firmado por Microsoft.</p>
-        <p class="release" data-release hidden></p>
+        <p class="note"><b>¿Windows lo bloqueó?</b> Si aparece «Windows protegió tu PC», pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>. La app no está firmada; por eso se abre con <code>dotnet</code>, que sí está firmado por Microsoft, y Smart App Control no la bloquea.</p>
+        <p class="release">¿Prefieres el código? <a href="https://github.com/matiblast/MiVisualizador/archive/refs/heads/main.zip">Descarga el código</a> o usa <code class="copy" data-copy="git clone https://github.com/matiblast/MiVisualizador.git">git clone https://github.com/matiblast/MiVisualizador.git</code> y abre <code>Ejecutar.cmd</code> (necesita el SDK de .NET 8).</p>
       </div>
     </section>
 

@@ -10,8 +10,9 @@ Escucha lo que suena en tu PC y lo convierte en efectos animados que viven en tu
 ![WPF](https://img.shields.io/badge/UI-WPF-0078D4?logo=windows)
 ![Windows 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows11)
 ![C#](https://img.shields.io/badge/C%23-12-239120?logo=csharp)
+[![Versión](https://img.shields.io/github/v/release/matiblast/MiVisualizador?label=versi%C3%B3n)](https://github.com/matiblast/MiVisualizador/releases/latest)
 
-**[🌐 Sitio web](https://matiblast.github.io/MiVisualizador/)**
+**[🌐 Sitio web](https://matiblast.github.io/MiVisualizador/) · [⬇️ Descargar](https://github.com/matiblast/MiVisualizador/releases/latest)**
 
 ![Escritorio con MiVisualizador](docs/img/panel-desktop.png)
 
@@ -81,12 +82,17 @@ En pantalla completa: `Espacio` reproducir/pausar · `←` `→` canción anteri
 
 ## 🚀 Instalar y ejecutar
 
-### Requisitos
+### Descargar (recomendado)
 
-- Windows 10 (build 19041) o Windows 11
-- [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0)
+1. Descarga **[MiVisualizador-1.0.0-win-x64.zip](https://github.com/matiblast/MiVisualizador/releases/latest)** de la última versión.
+2. Descomprímelo donde quieras.
+3. Haz doble clic en **`Abrir MiVisualizador.vbs`**. Aparece un icono junto al reloj: haz clic en él para abrir el panel.
+
+Necesita Windows 10 (build 19041) u 11 y el [.NET Desktop Runtime 8](https://dotnet.microsoft.com/download/dotnet/8.0). Si no lo tienes, la app te abre la página de descarga.
 
 ### Desde el código
+
+Necesita el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
 git clone https://github.com/matiblast/MiVisualizador.git
