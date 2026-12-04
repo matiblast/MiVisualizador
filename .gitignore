@@ -6,3 +6,8 @@ _build_w/
 _build_next/
 *.user
 .vs/
+
+# Sitio web
+web/bin/
+web/obj/
+web/App_Data/

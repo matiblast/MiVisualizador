@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiVisualizador · Visualizador de música para el escritorio de Windows</title>
+  <meta name="description" content="App gratis y de código abierto que convierte la música de tu PC en efectos animados en el fondo de tu escritorio de Windows 10 y 11, con widgets de letras, reloj, calendario y sistema.">
+  <meta name="theme-color" content="#0a0812">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MiVisualizador · Tu música, viva en el escritorio">
+  <meta property="og:description" content="16 efectos que bailan con lo que suena en tu PC, widgets y pantalla completa. Gratis y de código abierto para Windows.">
+  <meta property="og:image" content="https://matiblast.github.io/MiVisualizador/img/panel-desktop.jpg">
+  <meta property="og:url" content="https://matiblast.github.io/MiVisualizador/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://matiblast.github.io/MiVisualizador/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MiVisualizador",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "MultimediaApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://matiblast.github.io/MiVisualizador/",
+    "downloadUrl": "https://github.com/matiblast/MiVisualizador",
+    "inLanguage": "es"
+  }
+  </script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="arriba">
+    <div class="wrap nav__in">
+      <a class="brand" href="#arriba" aria-label="MiVisualizador, inicio">
+        <svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="14" width="4" height="14" rx="2"/><rect x="10" y="8" width="4" height="20" rx="2"/><rect x="17" y="4" width="4" height="24" rx="2"/><rect x="24" y="11" width="4" height="17" rx="2"/></svg>
+        <span>MiVisualizador</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav__menu" aria-label="Principal">
+        <a href="#efectos">Efectos</a>
+        <a href="#widgets">Widgets</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn--small btn--ghost" href="https://github.com/matiblast/MiVisualizador" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          GitHub <span class="stars" data-stars hidden></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- INICIO -->
+    <section class="hero">
+      <canvas class="hero__fx" aria-hidden="true"></canvas>
+      <div class="wrap hero__in">
+        <p class="pill"><span class="dot"></span> Gratis · Código abierto · Windows 10 y 11</p>
+        <h1>Tu música,<br><span class="grad">viva en el escritorio.</span></h1>
+        <p class="lead">MiVisualizador escucha lo que suena en tu PC y lo convierte en efectos que bailan detrás de tus ventanas. Spotify, YouTube o un juego: todo cobra vida, sin micrófono y sin grabar nada.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#instalar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            Descargar gratis
+          </a>
+          <a class="btn btn--ghost" href="#efectos">Ver los efectos</a>
+        </div>
+        <p class="hero__meta" data-updated hidden></p>
+      </div>
+      <figure class="wrap shot shot--hero">
+        <img src="img/panel-desktop.jpg" width="1920" height="1080" alt="Escritorio de Windows con MiVisualizador: el título de la canción en neón, un paisaje retro con cuadrícula, un CD girando, el reproductor y un calendario.">
+      </figure>
+    </section>
+
+    <!-- DATOS CLAVE -->
+    <section class="facts wrap" aria-label="En pocas palabras">
+      <div class="fact"><strong>16</strong><span>efectos, cada uno con varios modos</span></div>
+      <div class="fact"><strong>8</strong><span>widgets de música, letras e información</span></div>
+      <div class="fact"><strong>0</strong><span>grabaciones: el audio solo se dibuja</span></div>
+      <div class="fact"><strong>20&nbsp;fps</strong><span>en silencio, para ahorrar batería</span></div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section wrap" id="como">
+      <header class="section__head">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Pones música. Tu escritorio responde.</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="steps__n">1</span>
+          <h3>Escucha tu PC</h3>
+          <p>Toma el sonido que ya sale por tus parlantes o audífonos. No usa el micrófono.</p>
+        </li>
+        <li>
+          <span class="steps__n">2</span>
+          <h3>Separa las frecuencias</h3>
+          <p>Bajos, medios y agudos se convierten en movimiento, brillo y color, muchas veces por segundo.</p>
+        </li>
+        <li>
+          <span class="steps__n">3</span>
+          <h3>Dibuja en tu fondo</h3>
+          <p>Cada widget vive detrás de tus ventanas. Los arrastras, cambias de tamaño y apagas cuando quieras.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- EFECTOS -->
+    <section class="section section--tint" id="efectos">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Efectos</p>
+          <h2>16 formas de ver tu música</h2>
+          <p>Cada efecto tiene varios modos y toma los colores de la paleta que elijas, o de la portada de la canción que suena.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filtrar efectos">
+          <button type="button" class="chip is-on" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="formas" aria-pressed="false">Formas</button>
+          <button type="button" class="chip" data-filter="objetos" aria-pressed="false">Objetos musicales</button>
+          <button type="button" class="chip" data-filter="texto" aria-pressed="false">Con la canción</button>
+        </div>
+
+        <ul class="gallery">
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-bars.jpg" width="640" height="360" alt="Barras de colores que suben según cada frecuencia"><figcaption><b>Barras</b><span>Clásico · Espejo · Bloques · Línea</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-orb.jpg" width="640" height="360" alt="Esfera brillante que late con los bajos"><figcaption><b>Orb</b><span>Esfera · Anillo · Portada · Alambre</span></figcaption></figure></li>
+          <li data-cat="objetos"><figure><img loading="lazy" src="img/fx-vinyl.jpg" width="640" height="360" alt="Disco de vinilo con brazo de tocadiscos"><figcaption><b>Vinyl</b><span>Tocadiscos · Solo disco · Vinilo de color · Con base</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-waterfall.jpg" width="640" height="360" alt="Espectrograma en cascada de colores"><figcaption><b>Waterfall</b><span>Cae · Sube · Espejo</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-terrain.jpg" width="640" height="360" alt="Montañas de líneas en 3D que avanzan"><figcaption><b>Terrain</b><span>Malla · Sólido · Atardecer</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-starfield.jpg" width="640" height="360" alt="Viaje entre estrellas"><figcaption><b>Starfield</b><span>Viaje · Puntos · Espiral</span></figcaption></figure></li>
+          <li data-cat="objetos"><figure><img loading="lazy" src="img/fx-meters.jpg" width="640" height="360" alt="Dos medidores VU con aguja"><figcaption><b>Meters</b><span>Agujas de equipo de audio</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-fluid.jpg" width="640" height="360" alt="Humo de colores que fluye con la música"><figcaption><b>Fluid</b><span>Humo · Tinta · Espejo</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-scope.jpg" width="640" height="360" alt="Línea de osciloscopio circular brillante"><figcaption><b>Scope</b><span>Línea · Espejo · Circular</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-particles.jpg" width="640" height="360" alt="Partículas que salen disparadas desde el centro"><figcaption><b>Particles</b><span>Explosión · Fuente · Lluvia</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-hex.jpg" width="640" height="360" alt="Panal de hexágonos que se iluminan"><figcaption><b>Hex pulse</b><span>Rejilla · Contorno · Ondas</span></figcaption></figure></li>
+          <li data-cat="formas"><figure><img loading="lazy" src="img/fx-constellations.jpg" width="640" height="360" alt="Puntos unidos por líneas como constelaciones"><figcaption><b>Constelaciones</b><span>Red · Galaxia</span></figcaption></figure></li>
+          <li data-cat="objetos"><figure><img loading="lazy" src="img/fx-cassette.jpg" width="640" height="360" alt="Casete con el nombre de la canción en la etiqueta"><figcaption><b>Casete</b><span>Oscuro · Transparente</span></figcaption></figure></li>
+          <li data-cat="objetos"><figure><img loading="lazy" src="img/fx-cd.jpg" width="640" height="360" alt="Caja de CD con el disco saliendo y el título al lado"><figcaption><b>CD</b><span>Rueda de canción · Con título · Solo disco</span></figcaption></figure></li>
+          <li data-cat="texto"><figure><img loading="lazy" src="img/fx-glitch.jpg" width="640" height="360" alt="Recuadro estilo terminal con la canción y un espectro"><figcaption><b>Glitch box</b><span>Recuadro · Solo título</span></figcaption></figure></li>
+          <li data-cat="texto"><figure><img loading="lazy" src="img/fx-neon.jpg" width="640" height="360" alt="Título de la canción en letras de neón"><figcaption><b>Neón</b><span>Título grande · Con marco · Sin marco</span></figcaption></figure></li>
+        </ul>
+
+        <div class="extras">
+          <div>
+            <h3>Efectos de pantalla</h3>
+            <p><b>Entornos</b> (rejilla, atardecer, espacio, montañas), <b>Brillo de pantalla</b> en los bordes y <b>Fondo de portada</b> difuminado.</p>
+          </div>
+          <div>
+            <h3>7 paletas</h3>
+            <ul class="palettes" aria-label="Paletas de color">
+              <li class="pal pal--cover">Portada</li>
+              <li class="pal pal--aurora">Aurora</li>
+              <li class="pal pal--nebula">Nebulosa</li>
+              <li class="pal pal--sunset">Atardecer</li>
+              <li class="pal pal--ocean">Océano</li>
+              <li class="pal pal--forest">Bosque</li>
+              <li class="pal pal--mono">Blanco</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDGETS -->
+    <section class="section wrap split" id="widgets">
+      <div>
+        <header class="section__head section__head--left">
+          <p class="eyebrow">Widgets</p>
+          <h2>Todo lo que suena, a la vista</h2>
+          <p>Cada widget es una ventana aparte: lo arrastras a donde quieras, eliges su estilo y decides cuál queda al frente.</p>
+        </header>
+        <ul class="wlist">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><div><b>Now playing</b><span>Portada, progreso y botones para pausar o saltar.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><div><b>Letra</b><span>Letra sincronizada que avanza con la canción.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 13h9"/></svg><div><b>Texto de la canción</b><span>Título y artista sobre tu fondo.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Reloj</b><span>Hora grande con la fecha.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg><div><b>Calendario</b><span>El mes, con la semana desde el lunes.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><div><b>Monitor del sistema</b><span>CPU, GPU y su temperatura, RAM y red.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg><div><b>Espacio en disco</b><span>Cuánto queda en cada unidad.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10m5 10V4m5 16v-7m5 7V8"/></svg><div><b>Estadísticas de escucha</b><span>Lo que más has escuchado.</span></div></li>
+        </ul>
+      </div>
+      <figure class="shot shot--tilt">
+        <img loading="lazy" src="img/panel-widgets.jpg" width="1100" height="1000" alt="Panel de MiVisualizador con la lista de widgets activos y botones para ordenarlos y apagarlos.">
+      </figure>
+    </section>
+
+    <!-- PANTALLA COMPLETA -->
+    <section class="section section--tint" id="pantalla">
+      <div class="wrap split split--rev">
+        <figure class="shot">
+          <img loading="lazy" src="img/panel-fullscreen.jpg" width="1100" height="1000" alt="Página de pantalla completa del panel, con vista previa del visualizador y los atajos de teclado.">
+        </figure>
+        <div>
+          <header class="section__head section__head--left">
+            <p class="eyebrow">Pantalla completa</p>
+            <h2>Para la fiesta, o para mirar</h2>
+            <p>Portada, visualizador y controles ocupando toda la pantalla. Deja el ratón quieto y los botones desaparecen.</p>
+          </header>
+          <dl class="keys">
+            <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>F</kbd></dt><dd>Abrir desde cualquier sitio</dd></div>
+            <div><dt><kbd>Espacio</kbd></dt><dd>Reproducir o pausar</dd></div>
+            <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Canción anterior o siguiente</dd></div>
+            <div><dt><kbd>V</kbd></dt><dd>Siguiente visualizador</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Siguiente color</dd></div>
+            <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>M</kbd></dt><dd>Ocultar o mostrar los widgets</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVIANO -->
+    <section class="section wrap">
+      <header class="section__head">
+        <p class="eyebrow">Liviano</p>
+        <h2>Hecho para no estorbar</h2>
+      </header>
+      <ul class="cards">
+        <li><h3>Se pausa al jugar</h3><p>Si una ventana maximizada o un juego tapa la pantalla, los widgets dejan de dibujar.</p></li>
+        <li><h3>Ahorra en silencio</h3><p>Sin música, todo baja a 20 fps. Tú eliges el límite: 24, 30, 60 o sin límite.</p></li>
+        <li><h3>Perfiles</h3><p>Guarda combinaciones de widgets y cambia entre ellas con un clic.</p></li>
+        <li><h3>Arranca contigo</h3><p>Activa «Abrir al iniciar sesión» y tus widgets aparecen solos al encender el PC.</p></li>
+      </ul>
+    </section>
+
+    <!-- INSTALAR -->
+    <section class="section section--tint" id="instalar">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Instalar</p>
+          <h2>Listo en tres pasos</h2>
+          <p>MiVisualizador es gratis. Se instala desde su código, con las herramientas gratuitas de Microsoft.</p>
+        </header>
+
+        <ol class="install">
+          <li>
+            <h3>Instala .NET 8</h3>
+            <p>Descarga e instala el <b>SDK de .NET 8</b> para Windows desde la página oficial de Microsoft.</p>
+            <a class="btn btn--ghost btn--small" href="https://dotnet.microsoft.com/download/dotnet/8.0" rel="noopener">Descargar .NET 8</a>
+          </li>
+          <li>
+            <h3>Descarga MiVisualizador</h3>
+            <p>Baja el código en un archivo .zip y descomprímelo en una carpeta, por ejemplo en <code>Documentos</code>.</p>
+            <a class="btn btn--primary btn--small" href="https://github.com/matiblast/MiVisualizador/archive/refs/heads/main.zip">Descargar .zip</a>
+            <p class="small">¿Usas git? <code class="copy" data-copy="git clone https://github.com/matiblast/MiVisualizador.git">git clone https://github.com/matiblast/MiVisualizador.git</code></p>
+          </li>
+          <li>
+            <h3>Ábrelo</h3>
+            <p>Haz doble clic en <code>Ejecutar.cmd</code>. La primera vez tarda un poco porque prepara la app; después, abre al instante y aparece en la bandeja, junto al reloj.</p>
+          </li>
+        </ol>
+
+        <p class="note"><b>¿Windows lo bloqueó?</b> Si Smart App Control no deja abrir el .exe porque no está firmado, usa siempre <code>Ejecutar.cmd</code>: lanza la app con <code>dotnet</code>, que sí está firmado por Microsoft.</p>
+        <p class="release" data-release hidden></p>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section class="section wrap narrow" id="preguntas">
+      <header class="section__head">
+        <p class="eyebrow">Preguntas</p>
+        <h2>Preguntas frecuentes</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>¿Graba mi audio o lo envía a algún sitio?</summary>
+          <p>No. El sonido se analiza en tu PC solo para dibujarlo y se descarta al instante. La app no guarda grabaciones ni manda audio a internet.</p>
+        </details>
+        <details>
+          <summary>¿Necesita internet?</summary>
+          <p>Solo para las letras: el widget <b>Letra</b> busca la letra de la canción que suena en <a href="https://lrclib.net" rel="noopener">LRCLIB</a>, un servicio público y gratuito. Lo demás funciona sin conexión.</p>
+        </details>
+        <details>
+          <summary>¿Con qué apps de música funciona?</summary>
+          <p>Con cualquiera que suene en tu PC: Spotify, YouTube en el navegador, Apple Music, juegos o videos. El título y la portada salen de los controles multimedia de Windows, así que aparecen con la mayoría de reproductores.</p>
+        </details>
+        <details>
+          <summary>¿Por qué los widgets quedan encima de los iconos del escritorio?</summary>
+          <p>Desde Windows 11 24H2, Windows ya no deja dibujar debajo de los iconos con las ventanas normales. Por eso MiVisualizador usa ventanas transparentes justo encima del fondo: quedan detrás de todas tus ventanas, pero encima de los iconos.</p>
+        </details>
+        <details>
+          <summary>Uso otra app de fondos animados. ¿Hay problema?</summary>
+          <p>Si tienes Lively Wallpaper, Wallpaper Engine o Rainmeter abiertos, las dos apps se dibujan una encima de la otra. El panel te avisa para que cierres la otra mientras usas MiVisualizador.</p>
+        </details>
+        <details>
+          <summary>¿Gasta mucha batería?</summary>
+          <p>Poco: en silencio baja a 20 fotogramas por segundo y se pausa cuando un juego o una ventana maximizada tapa la pantalla. En <b>Sistema</b> puedes bajar el límite a 24 o 30 fps.</p>
+        </details>
+        <details>
+          <summary>¿Cómo la cierro?</summary>
+          <p>Clic derecho en su icono de la bandeja, junto al reloj, y luego <b>Salir</b>. También tienes el botón Salir en la página <b>Sistema</b> del panel.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- COMENTARIOS -->
+    <section class="section section--tint" id="comentarios">
+      <div class="wrap narrow">
+        <header class="section__head">
+          <p class="eyebrow">Tu opinión</p>
+          <h2>¿Una idea o algo que falla?</h2>
+          <p>Cuéntanos qué efecto te gustaría ver o qué no funciona.</p>
+        </header>
+
+        <form class="form" data-feedback hidden novalidate>
+          <fieldset class="form__type">
+            <legend>Tipo de mensaje</legend>
+            <label><input type="radio" name="tipo" value="idea" checked> Idea</label>
+            <label><input type="radio" name="tipo" value="error"> Algo falla</label>
+            <label><input type="radio" name="tipo" value="otro"> Otro</label>
+          </fieldset>
+          <label class="field">
+            <span>Mensaje</span>
+            <textarea name="mensaje" rows="5" maxlength="2000" required minlength="5" placeholder="Me gustaría un efecto que…"></textarea>
+          </label>
+          <label class="field">
+            <span>Cómo contactarte <em>(opcional)</em></span>
+            <input type="text" name="contacto" maxlength="200" autocomplete="email" placeholder="Correo o usuario de GitHub">
+          </label>
+          <label class="trap" aria-hidden="true">Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="small">Solo guardamos lo que escribes aquí, para leerlo. Más detalles en <a href="privacidad.html">Privacidad</a>.</p>
+          <button class="btn btn--primary" type="submit">Enviar</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="fallback" data-feedback-fallback>
+          <a class="btn btn--primary" href="https://github.com/matiblast/MiVisualizador/issues/new" rel="noopener">Escribir en GitHub</a>
+          <p class="small">Se abre una página de GitHub para dejar tu idea o reportar un error. Necesitas una cuenta gratuita.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div>
+        <a class="brand" href="#arriba">
+          <svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="14" width="4" height="14" rx="2"/><rect x="10" y="8" width="4" height="20" rx="2"/><rect x="17" y="4" width="4" height="24" rx="2"/><rect x="24" y="11" width="4" height="17" rx="2"/></svg>
+          <span>MiVisualizador</span>
+        </a>
+        <p class="small">Visualizador de música gratuito y de código abierto para Windows.</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <a href="https://github.com/matiblast/MiVisualizador" rel="noopener">Código en GitHub</a>
+        <a href="https://github.com/matiblast/MiVisualizador/issues" rel="noopener">Reportar un problema</a>
+        <a href="privacidad.html">Privacidad</a>
+      </nav>
+      <p class="small footer__last" data-commit>Hecho por matiblast.</p>
+    </div>
+  </footer>
+</body>
+</html>
