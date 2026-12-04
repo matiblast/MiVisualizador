@@ -157,16 +157,18 @@
   async function loadInfo() {
     try { return await getJson("api/info"); } catch { /* sin backend */ }
     try {
-      const [repo, commits] = await Promise.all([
+      const [repo, commits, latest] = await Promise.all([
         getJson(`https://api.github.com/repos/${REPO}`),
         getJson(`https://api.github.com/repos/${REPO}/commits?per_page=1`),
+        getJson(`https://api.github.com/repos/${REPO}/releases/latest`).catch(() => null),
       ]);
       const c = commits[0];
+      const asset = latest?.assets?.find((x) => x.name.endsWith(".zip"));
       return {
         stars: repo.stargazers_count,
         updated: repo.pushed_at,
         lastCommit: c ? { sha: c.sha.slice(0, 7), message: c.commit.message.split("\n")[0], date: c.commit.committer.date, url: c.html_url } : null,
-        release: null,
+        release: asset ? { version: latest.tag_name.replace(/^v/, ""), download: asset.browser_download_url } : null,
       };
     } catch { return null; }
   }
@@ -193,15 +195,11 @@
       a.textContent = `${info.lastCommit.message} (${timeAgo(info.lastCommit.date)})`;
       commit.append(a);
     }
+    // El botón ya apunta a la 1.0.0; si hay una versión más nueva, se actualiza solo.
     const rel = $("[data-release]");
     if (rel && info.release?.download) {
-      rel.textContent = "";
-      const a = document.createElement("a");
-      a.className = "btn btn--primary";
-      a.href = info.release.download;
-      a.textContent = `Descargar la versión ${info.release.version} lista para usar`;
-      rel.append(a);
-      rel.hidden = false;
+      rel.href = info.release.download;
+      rel.textContent = `Descargar la versión ${String(info.release.version).replace(/^v/, "")}`;
     }
   });
 
