@@ -52,6 +52,9 @@ internal static class PanelShots
         panel.OpenDetailForShots("nowplaying");
         Frames(40);
         SaveFullPage(panel, Path.Combine(folder, "detail_nowplaying_full.png"));
+        panel.OpenDetailForShots("environments");
+        Frames(90);
+        SaveFullPage(panel, Path.Combine(folder, "detail_env_full.png"));
         panel.Close();
         DesktopShot(app, Path.Combine(folder, "desktop.png"));
         CoverShot(app, "terrain", 2, Path.Combine(folder, "terrain_cover.png"));

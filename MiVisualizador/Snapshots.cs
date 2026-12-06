@@ -57,6 +57,41 @@ internal static class Snapshots
         }
     }
 
+    /// <summary>Prueba de Entornos: cada mundo tras 4 s de audio simulado (el mismo que la referencia de Weyv).</summary>
+    public static void RunEnv(string folder, double w, double h)
+    {
+        Directory.CreateDirectory(folder);
+        for (int m = 0; m < EnvironmentWidget.Moods.Length; m++)
+        {
+            var ctx = new VisualContext { Audio = new AudioFrame(), PixelsPerDip = 1, Width = w, Height = h, Palette = Palette.Aurora };
+            var env = new EnvironmentWidget { Mode = m + 1, Preview = 1 };
+            DrawingVisual dv = new();
+            for (int n = 0; n < 240; n++)
+            {
+                double t = n / 60.0;
+                int fs = n % 30;
+                double beat = Math.Max(0, 1 - 0.055 * fs);
+                var a = ctx.Audio;
+                for (int i = 0; i < AudioFrame.BarCount; i++)
+                    a.Bars[i] = Math.Min(1, (0.75 * Math.Exp(-i / 22.0) + 0.18 + 0.15 * Math.Sin(i * 0.5 + t * 3)) * (0.7 + 0.3 * beat));
+                a.Volume = 0.5 + 0.2 * beat; a.Bass = 0.55 + 0.35 * beat; a.Mid = 0.4; a.Treble = 0.3;
+                a.BeatPulse = beat; a.Beat = fs == 0; a.HasSignal = true;
+                ctx.Dt = 1 / 60.0;
+                ctx.Time += ctx.Dt;
+                env.Update(ctx);
+                dv = new DrawingVisual();
+                using var dc = dv.RenderOpen();
+                env.Render(dc, ctx, new Rect(0, 0, w, h));
+            }
+            var rtb = new RenderTargetBitmap((int)w, (int)h, 96, 96, PixelFormats.Pbgra32);
+            rtb.Render(dv);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(rtb));
+            using var file = File.Create(Path.Combine(folder, "m_" + EnvironmentWidget.Moods[m].Scene + ".png"));
+            enc.Save(file);
+        }
+    }
+
     /// <summary>Cada modo de los efectos pedidos, al tamaño pedido, sobre un fondo de escritorio oscuro.</summary>
     public static void RunSome(string folder, string[] ids, double w, double h)
     {

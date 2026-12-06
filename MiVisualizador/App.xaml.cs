@@ -48,6 +48,19 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        // "--envshots carpeta ancho alto": cada mundo de Entornos a PNG.
+        if (e.Args.Length == 4 && e.Args[0] == "--envshots")
+        {
+            try { Snapshots.RunEnv(e.Args[1], double.Parse(e.Args[2]), double.Parse(e.Args[3])); }
+            catch (Exception ex)
+            {
+                System.IO.Directory.CreateDirectory(e.Args[1]);
+                System.IO.File.WriteAllText(System.IO.Path.Combine(e.Args[1], "error.txt"), ex.ToString());
+            }
+            Shutdown();
+            return;
+        }
+
         // Prueba: abre los widgets encendidos unos segundos, guarda una captura de la pantalla y sale.
         // No usa el candado de una sola instancia, no guarda ajustes ni registra atajos.
         if (e.Args.Length == 2 && e.Args[0] == "--trywidgets")

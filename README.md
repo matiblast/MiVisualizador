@@ -53,7 +53,7 @@ Cada efecto tiene varios modos y se colorea con la paleta que elijas (o con los 
 
 **Otros efectos:** Scope (Línea, Espejo, Circular), Particles (Explosión, Fuente, Lluvia), Hex pulse (Rejilla, Contorno, Ondas), Glitch box, Constelaciones (Red, Galaxia), Casete, CD (Rueda de canción, Con título, Solo disco) y Neón.
 
-**Efectos de pantalla:** Entornos (Rejilla, Atardecer, Espacio, Montañas), Brillo de pantalla (Bordes, Abajo, Esquinas, Barras en el borde) y Fondo de portada (Difuminada, Nítida, Respira).
+**Efectos de pantalla:** Entornos (Automático, que lee cada canción y elige el mundo, o uno fijo: Calma, Soñador, Melancólico, Groove, Ruta, Enérgico, Intenso), Brillo de pantalla (Bordes, Abajo, Esquinas, Barras en el borde) y Fondo de portada (Difuminada, Nítida, Respira).
 
 **Paletas:** Portada, Aurora, Nebulosa, Atardecer, Océano, Bosque y Blanco.
 

@@ -65,6 +65,20 @@ internal sealed class FullscreenConfig
     }
 }
 
+/// <summary>Entornos: colores, fuerza y si sigue los cambios dentro de una canción.</summary>
+internal sealed class EnvConfig
+{
+    /// <summary>"mood" (los del mundo), "art" (la portada) o "widget" (los del visualizador).</summary>
+    public string Colors { get; set; } = "mood";
+    /// <summary>0.4 .. 1.8: cuánto empuja la música al mundo.</summary>
+    public double Intensity { get; set; } = 1;
+    /// <summary>Vuelve a leer la música a mitad de canción, no solo al cambiar de tema.</summary>
+    public bool Adapt { get; set; } = true;
+    /// <summary>Los estilos viejos (Rejilla, Atardecer…) se cambiaron por los mundos: una sola vez se vuelve a Automático.</summary>
+    public bool Migrated { get; set; }
+    public EnvConfig Clone() => (EnvConfig)MemberwiseClone();
+}
+
 internal sealed class SystemConfig
 {
     public bool StartWithWindows { get; set; }
@@ -101,6 +115,7 @@ internal sealed class AppSettings
     public AudioConfig Audio { get; set; } = new();
     public FullscreenConfig Fullscreen { get; set; } = new();
     public SystemConfig System { get; set; } = new();
+    public EnvConfig Env { get; set; } = new();
     public List<Profile> Profiles { get; set; } = new();
     public string ActiveProfile { get; set; } = "";
 

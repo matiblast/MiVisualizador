@@ -39,6 +39,13 @@ internal sealed class Controller
     public Controller(AppSettings settings, AudioCapture audio, MediaInfoService media)
     {
         Settings = settings;
+        EnvironmentWidget.Config = () => Settings.Env ??= new EnvConfig();
+        Settings.Env ??= new EnvConfig();
+        if (!Settings.Env.Migrated)
+        {
+            Settings.Widget("environments").Mode = 0;
+            Settings.Env.Migrated = true;
+        }
         Engine = new VisualEngine(settings, audio, media);
         AlbumBackdropWidget.Tiny = () => Engine.ArtTiny;
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };

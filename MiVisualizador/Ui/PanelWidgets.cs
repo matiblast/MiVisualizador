@@ -177,8 +177,15 @@ internal sealed partial class PanelWindow
         return b;
     }
 
-    private static string ModeName(WidgetRegistry.Entry e, int mode) =>
-        e.Modes.Length > 0 ? e.Modes[Math.Clamp(mode, 0, e.Modes.Length - 1)] : "";
+    private static string ModeName(WidgetRegistry.Entry e, int mode)
+    {
+        if (e.Id == "environments" && mode == 0 && EnvironmentWidget.LiveMood != null && Settings0?.Widget("environments").On == true)
+            return $"Automático · {EnvironmentWidget.LiveMood.Label} ahora";
+        return e.Modes.Length > 0 ? e.Modes[Math.Clamp(mode, 0, e.Modes.Length - 1)] : "";
+    }
+
+    /// <summary>Los ajustes, para las ayudas estáticas.</summary>
+    private static AppSettings? Settings0;
 
     private static string PlacementNote(WidgetConfig c) => c.Placement switch
     {
@@ -315,6 +322,8 @@ internal sealed partial class PanelWindow
             return WidgetsPage();
         }
         var cfg = Settings.Widget(id);
+        Settings0 = Settings;
+        bool env = id == "environments";
         var sample = entry.Create();
         bool screen = entry.Group == "Pantalla completa";
         var page = new StackPanel { MaxWidth = 860, HorizontalAlignment = HorizontalAlignment.Left };
@@ -326,10 +335,11 @@ internal sealed partial class PanelWindow
         page.Children.Add(back);
         page.Children.Add(PageTitle(entry.Name));
         page.Children.Add(Caps(entry.Subtitle.Length > 0 ? entry.Subtitle : entry.Group, new Thickness(0, 18, 0, 6)));
-        page.Children.Add(T(Description(entry), 13.5, "B.Sub", null, new Thickness(0, 0, 0, 16)));
+        if (env) page.Children.Add(T("Un mundo entero detrás de tus iconos que lee la música y se arma a su alrededor: una canción acústica tranquila flota, una pesada llueve y la música electrónica se vuelve geometría de neón. Cada canción nueva se lee de nuevo y pasa con un fundido lento, así nunca tienes que cambiar de estilo.", 13.5, "B.Sub", null, new Thickness(0, 0, 0, 16)));
+        else page.Children.Add(T(Description(entry), 13.5, "B.Sub", null, new Thickness(0, 0, 0, 16)));
 
-        page.Children.Add(ToggleCard(screen ? "Ponerlo en la pantalla" : "Poner en el escritorio",
-            "Arranca con la app desde ahora, hasta que lo apagues", cfg.On, v => { _app.SetWidgetOn(id, v); }));
+        page.Children.Add(ToggleCard(env ? "Mostrar un entorno en el escritorio" : screen ? "Ponerlo en la pantalla" : "Poner en el escritorio",
+            "Arranca con la app desde ahora, hasta que lo apagues", cfg.On, v => { _app.SetWidgetOn(id, v); if (env) Show("widgets", true); }));
         if (!screen)
         {
             page.Children.Add(ToggleCard("Mostrar en pantalla completa",
@@ -347,11 +357,60 @@ internal sealed partial class PanelWindow
         Size design = cfg.Width > 0 && !screen ? new Size(cfg.Width / k, cfg.Height / k) : sample.DefaultSize;
         var big = entry.Create();
         big.Mode = cfg.Mode;
+        if (big is EnvironmentWidget bigEnv) bigEnv.Preview = 2;
         var bigView = Preview(big, 280, 60, new SolidColorBrush(Color.FromRgb(0x05, 0x05, 0x08)), design);
-        page.Children.Add(new Border { CornerRadius = new CornerRadius(10), ClipToBounds = true, Child = bigView, Margin = new Thickness(0, 0, 0, 10), BorderBrush = B("B.Line"), BorderThickness = new Thickness(1) });
+        page.Children.Add(new Border { CornerRadius = new CornerRadius(10), ClipToBounds = true, Child = bigView, Margin = new Thickness(0, 0, 0, env ? 6 : 10), BorderBrush = B("B.Line"), BorderThickness = new Thickness(1) });
+        if (env)
+        {
+            // Qué está haciendo el escritorio ahora, como en Weyv.
+            var caption = T("", 12.5, "B.Sub", null, new Thickness(2, 0, 0, 10));
+            void Describe()
+            {
+                var m = EnvironmentWidget.LiveMood;
+                if (!cfg.On) caption.Text = "Vista previa: enciéndelo para ponerlo en tu escritorio";
+                else if (m == null) caption.Text = cfg.Mode == 0 ? "Esperando música" : "Empezando…";
+                else caption.Text = $"{(EnvironmentWidget.LiveAuto ? "Leyendo la música: " : "")}{m.Label} — {m.Hint.ToLowerInvariant()}";
+            }
+            Describe();
+            Action onMood = () => Dispatcher.BeginInvoke(Describe);
+            EnvironmentWidget.LiveMoodChanged += onMood;
+            caption.Unloaded += (_, _) => EnvironmentWidget.LiveMoodChanged -= onMood;
+            page.Children.Add(caption);
+        }
 
         // Estilo: los modos como tarjetas con su propia vista previa.
-        if (entry.Modes.Length > 1)
+        if (env)
+        {
+            page.Children.Add(Caps("Mundo"));
+            page.Children.Add(PickGrid(entry.Modes, 4, Math.Clamp(cfg.Mode, 0, entry.Modes.Length - 1), (name, i) =>
+            {
+                var w = new EnvironmentWidget { Mode = i, Preview = 1 };
+                var s = new StackPanel { Margin = new Thickness(10) };
+                s.Children.Add(new Border { CornerRadius = new CornerRadius(7), ClipToBounds = true, Child = Preview(w, 92, 24, Brushes.Black, new Size(1920, 1080)) });
+                s.Children.Add(T(name, 13, "B.Text", FontWeights.SemiBold, new Thickness(2, 9, 0, 0)));
+                s.Children.Add(T(i == 0 ? EnvironmentWidget.AutoHint : EnvironmentWidget.Moods[i - 1].Hint, 11.5, "B.Sub", null, new Thickness(2, 2, 0, 0)));
+                return s;
+            }, i =>
+            {
+                cfg.Mode = i;
+                big.Mode = i;
+                _app.ApplyWidget(id);
+            }));
+
+            var ec = Settings.Env ??= new EnvConfig();
+            page.Children.Add(Caps("Colores"));
+            string[] colorIds = { "mood", "art", "widget" };
+            page.Children.Add(Segmented(new[] { "Los del mundo", "Colores de la portada", "Igual que el visualizador" },
+                Math.Max(0, Array.IndexOf(colorIds, ec.Colors)), i => { ec.Colors = colorIds[i]; _app.Save(); }));
+
+            page.Children.Add(Caps("Sensación"));
+            page.Children.Add(SliderCard("Fuerza", 0.4, 1.8, ec.Intensity, v => $"{v * 100:0} %", "",
+                v => { ec.Intensity = Math.Round(v / 0.05) * 0.05; _app.Save(); }));
+            page.Children.Add(ToggleCard("Seguir la canción cuando cambia",
+                "Cambia cuando una canción claramente cambia de marcha (un puente, un drop), no solo entre canciones",
+                ec.Adapt, v => { ec.Adapt = v; _app.Save(); }, new Thickness(0, 10, 0, 0)));
+        }
+        else if (entry.Modes.Length > 1)
         {
             page.Children.Add(Caps("Estilo"));
             int cols = entry.Modes.Length == 4 ? 4 : entry.Modes.Length == 2 ? 2 : 3;
@@ -371,7 +430,7 @@ internal sealed partial class PanelWindow
             }));
         }
 
-        page.Children.Add(Caps("Ajuste fino"));
+        page.Children.Add(Caps(env ? "Pantalla" : "Ajuste fino"));
         page.Children.Add(SliderCard("Opacidad", 0.15, 1, cfg.Opacity, v => v >= 0.995 ? "Sólido" : $"{v * 100:0} %",
             "", v => { cfg.Opacity = v; bigView.Opacity = v; _app.ApplyWidget(id); }));
 
