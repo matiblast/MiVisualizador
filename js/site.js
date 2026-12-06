@@ -195,7 +195,7 @@
       a.textContent = `${info.lastCommit.message} (${timeAgo(info.lastCommit.date)})`;
       commit.append(a);
     }
-    // El botón ya apunta a la 1.0.0; si hay una versión más nueva, se actualiza solo.
+    // El botón ya apunta a la 1.1.0; si hay una versión más nueva, se actualiza solo.
     const rel = $("[data-release]");
     if (rel && info.release?.download) {
       rel.href = info.release.download;
