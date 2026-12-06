@@ -11,7 +11,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>MiVisualizador</AssemblyName>
     <RootNamespace>MiVisualizador</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <!-- WFAC010 es un aviso de WinForms; la app es WPF y declara el DPI en el manifiesto a propósito. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>

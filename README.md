@@ -84,7 +84,7 @@ En pantalla completa: `Espacio` reproducir/pausar · `←` `→` canción anteri
 
 ### Descargar (recomendado)
 
-1. Descarga **[MiVisualizador-1.0.0-win-x64.zip](https://github.com/matiblast/MiVisualizador/releases/latest)** de la última versión.
+1. Descarga **[MiVisualizador-1.1.0-win-x64.zip](https://github.com/matiblast/MiVisualizador/releases/latest)** de la última versión.
 2. Descomprímelo donde quieras.
 3. Haz doble clic en **`Abrir MiVisualizador.vbs`**. Aparece un icono junto al reloj: haz clic en él para abrir el panel.
 
